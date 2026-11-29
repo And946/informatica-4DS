@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.HBox?>
+
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.ImageView?>
+<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.example.prjgiocodadi.HelloController" style="-fx-background-color=#FFFFFF" vgap="14">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="10.0" />
+        <ColumnConstraints percentWidth="80.0" />
+        <ColumnConstraints percentWidth="10.0" />
+    </columnConstraints>
+
+    <rowConstraints>
+        <RowConstraints percentHeight="15.0" />
+        <RowConstraints percentHeight="55.0" />
+        <RowConstraints percentHeight="25.0" />
+    </rowConstraints>
+
+    <!-- Punteggio-->
+    <HBox GridPane.columnIndex="1" GridPane.rowIndex="0" alignment="CENTER" spacing="10">
+
+        <VBox HBox.hgrow="ALWAYS" alignment="CENTER" prefWidth="0" spacing="4.0"
+        style="-fx-border-color: #64748b; -fx-border-width: 1px; -fx-border-radius: 8px; -fx-padding: 8px 12px;">
+            <Label fx:id="playerScore" text="0" textFill="#60A5FA" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Label text="Player" textFill="#8E8E93" style="-fx-font-size: 11px; -fx-font-weight: bold;" />
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" alignment="CENTER" prefWidth="0" spacing="4.0"
+        style="-fx-border-color: #64748b; -fx-border-width: 1px; -fx-border-radius: 8px; -fx-padding: 8px 12px;">
+            <Label fx:id="draws" text="0" textFill="#8E8E93" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Label text="Draws" textFill="#8E8E93" style="-fx-font-size: 11px; -fx-font-weight: bold;" />
+        </VBox>
+
+        <VBox HBox.hgrow="ALWAYS" alignment="CENTER" prefWidth="0" spacing="4.0"
+        style="-fx-border-color: #64748b; -fx-border-width: 1px; -fx-border-radius: 8px; -fx-padding: 8px 12px;">
+            <Label fx:id="computerScore" text="0" textFill="#F87171" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Label text="Computer" textFill="#8E8E93" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <!-- corpo centrale -->
+    <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" alignment="CENTER" spacing="10"
+    style="-fx-background-color: #E5E3E3; -fx-background-radius: 12px; -fx-padding: 12px 12px;">
+        <padding>
+            <Insets left="10" top="10" right="10" bottom="10"/>
+        </padding>
+        <HBox alignment="CENTER" spacing="20.0" VBox.vgrow="ALWAYS">
+            <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Label text="Player" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <ImageView fx:id="PlayerDice1" fitWidth="60.0" fitHeight="60.0" preserveRatio="true" />
+                <ImageView fx:id="PlayerDice2" fitWidth="60.0" fitHeight="60.0" preserveRatio="true" visible="false" managed="false"/>
+                <Label fx:id="playerLastScore" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            </VBox>
+
+            <Label>VS</Label>
+
+            <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0">
+                <Label text="Computer" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+                <ImageView fx:id="ComputerDice1" fitWidth="60.0" fitHeight="60.0" preserveRatio="true" />
+                <ImageView fx:id="ComputerDice2" fitWidth="60.0" fitHeight="60.0" preserveRatio="true" visible="false" managed="false"/>
+                <Label fx:id="computerLastScore" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;" />
+            </VBox>
+        </HBox>
+
+        <Label fx:id="Start" text="Roll the dice to start" style="-fx-background-color: #FFFFFF;
+        -fx-background-radius: 8px; -fx-padding: 5px 8px; -fx-cursor: hand; -fx-border-radius: 8px; -fx-font-weight: bold;"/>
+    </VBox>
+
+
+
+    <!--Parte interattiva*/-->
+    <VBox GridPane.columnIndex="1" GridPane.rowIndex="2" alignment="CENTER" spacing="10"
+          style="-fx-background-color: #E5E3E3; -fx-background-radius: 12px; -fx-padding: 12px 12px;" >
+
+        <HBox spacing="5">
+            <Label text="Dice number"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="OneDie" alignment="CENTER_RIGHT" text="1 Dice" onAction="#buttonOneDie"
+            style="-fx-background-radius: 16px; -fx-background-color: #FFFFFF; -fx-font-weight: bold;  -fx-cursor: hand;"/>
+            <Button fx:id="TwoDice" alignment="CENTER_RIGHT" text="2 Dice" onAction="#buttonTwoDice"
+            style="-fx-background-radius: 16px; -fx-background-color: #FFFFFF; -fx-font-weight: bold;  -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10.0">
+            <Button fx:id="RollButton" text="🎲 Dice roll" onAction="#buttonRoll"
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0"
+            style="-fx-background-color: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px;
+            -fx-background-radius: 8px; -fx-padding: 10px 16px; -fx-cursor: hand;
+            -fx-border-color: black; -fx-border-radius: 8px;"/>
+
+            <Button fx:id="ResetButton" text="Reset" onAction="#buttonReset"
+             HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="0"
+             style="-fx-background-color: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px;
+             -fx-background-radius: 8px; -fx-padding: 10px 16px; -fx-cursor: hand;
+             -fx-border-color: black; -fx-border-radius: 8px;"/>
+        </HBox>
+    </VBox>
+</GridPane>
+
